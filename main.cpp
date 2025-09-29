@@ -9,8 +9,7 @@ int main () {
     cout << "This application will take care of all the student's accounts in your school efficiently";
     cout << "\n\n\n Please insert a name of a student you wish to add :\n   ";
 
-    hashmap StudentDatabase();
-    hashmap* StudentDatabasePtr = &StudentDatabase;
+    hashmap* StudentDatabase = new hashmap();
 
     while (true) {
         string firstName, lastName;
@@ -22,7 +21,7 @@ int main () {
         if (firstName == "quit") {
             break;
         }
-        cout << "\nFirst Name : ";
+        cout << "\nLast Name : ";
         cin >> lastName;
         if (!cin) { 
             break;
@@ -31,8 +30,8 @@ int main () {
             break;
         }
 
-        cout << "\n\nAdding " << firstName << " " << lastName << "to the database now!\n";
-        StudentDatabase.insertStudent(firstName, lastName);
+        cout << "\n\nAdding " << firstName << " " << lastName << " to the database now!\n";
+        StudentDatabase->insertStudent(firstName, lastName);
 
         cout << "\n\nPlease enter another name of a student you want to add or enter \"quit\" to exit the application\n\n   ";
         

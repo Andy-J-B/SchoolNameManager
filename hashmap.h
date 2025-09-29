@@ -9,12 +9,12 @@ class hashmap {
         static int length;
         int amntOfBuckets = 20;
         Student** buckets;
-        hashmap();
-        ~hashmap();
         int hashFunction(string firstName, string lastName);
         Student* getStudent(string firstName, string lastName);
 
     public:
+        hashmap();
+        ~hashmap();
         static int getLength();
         static bool isEmpty();
         // reference

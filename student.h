@@ -2,6 +2,7 @@
 #define STUDENT_H
 
 #include <string>
+using namespace std;
 struct Student {
     // largest bytes at top
     string firstName;

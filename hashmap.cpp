@@ -1,11 +1,14 @@
 #include <iostream>
 #include "hashmap.h"
 #include "student.h"
+#include <string.h>
 
 using namespace std;
 
+int hashmap::length = 0;
+
 hashmap::hashmap() {
-    this->length = 0;
+    length = 0;
     // buckets is an array of pointers to students
     Student** buckets = new Student*[this->amntOfBuckets];
 
@@ -15,6 +18,23 @@ hashmap::hashmap() {
 
     this->buckets = buckets;
 };
+
+hashmap::~hashmap() {
+    
+    for (int i = 0; i < this->amntOfBuckets; i++ ) {
+        Student* currStudent = buckets[i];
+        while(currStudent) {
+            Student* nextStudent = currStudent->nextStudent;
+            delete currStudent;
+            currStudent = nullptr;
+            currStudent = nextStudent;
+        }
+    }
+
+    delete[] buckets;
+    buckets = nullptr;
+    length = 0;
+}
 
 int hashmap::getLength() {
     return length ? length : 0;
@@ -86,8 +106,4 @@ Student* hashmap::getStudent(string firstName, string lastName) {
     }
     return nullptr;
 
-}
-
-hashmap::~hashmap() {
-    this->length = 0;
 }
