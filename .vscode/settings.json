@@ -1,0 +1,15 @@
+{
+  "files.associations": {
+    "*.embeddedhtml": "html",
+    "*.ejs": "html",
+    "*.html": "html",
+    "__config": "cpp",
+    "__locale": "cpp",
+    "bitset": "cpp",
+    "locale": "cpp",
+    "new": "cpp",
+    "string": "cpp",
+    "string_view": "cpp",
+    "tuple": "cpp"
+  }
+}
