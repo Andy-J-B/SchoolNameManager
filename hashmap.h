@@ -7,7 +7,7 @@ class hashmap {
     private:
         // hashmap is a pointer to an array of pointers (buckets) to linked lists of structs
         static int length;
-        int amntOfBuckets = 20;
+        int amntOfBuckets = 5;
         Student** buckets;
         int hashFunction(string firstName, string lastName);
         Student* getStudent(string firstName, string lastName);
@@ -22,6 +22,8 @@ class hashmap {
 
         // pointer
         bool removeStudent(string firstName, string lastName);
+
+        void printBuckets() const;
 
 
 };

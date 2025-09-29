@@ -7,6 +7,8 @@ using namespace std;
 
 int hashmap::length = 0;
 
+
+
 hashmap::hashmap() {
     length = 0;
     // buckets is an array of pointers to students
@@ -106,4 +108,23 @@ Student* hashmap::getStudent(string firstName, string lastName) {
     }
     return nullptr;
 
+}
+
+
+
+void hashmap::printBuckets() const {
+    for (int i = 0; i < amntOfBuckets; i++) {
+        std::cout << "Bucket " << i << ": ";
+        Student* curr = buckets[i];
+        if (!curr) {
+            std::cout << "(empty)";
+        } else {
+            while (curr) {
+                std::cout << "[" << curr->firstName << " " << curr->lastName << "]";
+                if (curr->nextStudent) std::cout << " -> ";
+                curr = curr->nextStudent;
+            }
+        }
+        std::cout << std::endl;
+    }
 }
