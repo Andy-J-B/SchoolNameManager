@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string.h>
+#include "hashmap.h"
 
 using namespace std;
 
@@ -8,11 +9,35 @@ int main () {
     cout << "This application will take care of all the student's accounts in your school efficiently";
     cout << "\n\n\n Please insert a name of a student you wish to add :\n   ";
 
-    string studentName;
-    cin >> studentName;
+    hashmap StudentDatabase();
+    hashmap* StudentDatabasePtr = &StudentDatabase;
 
-    cout << "\n\nAdding " << studentName << "to the database now!\n";
+    while (true) {
+        string firstName, lastName;
+        cout << "\nFirst Name : ";
+        cin >> firstName;
+        if (!cin) { 
+            break;
+        }
+        if (firstName == "quit") {
+            break;
+        }
+        cout << "\nFirst Name : ";
+        cin >> lastName;
+        if (!cin) { 
+            break;
+        }
+        if (lastName == "quit") {
+            break;
+        }
 
+        cout << "\n\nAdding " << firstName << " " << lastName << "to the database now!\n";
+        StudentDatabase.insertStudent(firstName, lastName);
+
+        cout << "\n\nPlease enter another name of a student you want to add or enter \"quit\" to exit the application\n\n   ";
+        
+    }
+    cout << "Exiting the program ...";
 
     return 0;
 }

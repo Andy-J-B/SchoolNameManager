@@ -10,6 +10,8 @@
     "new": "cpp",
     "string": "cpp",
     "string_view": "cpp",
-    "tuple": "cpp"
+    "tuple": "cpp",
+    "iostream": "cpp",
+    "vector": "cpp"
   }
 }
