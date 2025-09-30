@@ -23,6 +23,12 @@ hashmap::hashmap() {
 
 hashmap::~hashmap() {
     
+    this->resetBuckets();
+    length = 0;
+}
+
+void hashmap::resetBuckets() {
+    // Only frees buckets
     for (int i = 0; i < this->amntOfBuckets; i++ ) {
         Student* currStudent = buckets[i];
         while(currStudent) {
@@ -35,7 +41,6 @@ hashmap::~hashmap() {
 
     delete[] buckets;
     buckets = nullptr;
-    length = 0;
 }
 
 int hashmap::getLength() {
@@ -57,6 +62,9 @@ int hashmap::hashFunction(string firstName, string lastName) {
 }
 
 bool hashmap::insertStudent(string firstName, string lastName) {
+    if (this->length >= this->amntOfBuckets) {
+        this->extendBuckets();
+    }
     int hashValue = this->hashFunction(firstName, lastName);
 
     Student* newStudent = new Student(firstName, lastName);
@@ -66,6 +74,36 @@ bool hashmap::insertStudent(string firstName, string lastName) {
 
     return true;
 };
+
+bool hashmap::extendBuckets() {
+    int oldBucketCount = this->amntOfBuckets;
+    int newBucketCount = oldBucketCount * 2;
+
+    Student **newBuckets = new Student*[newBucketCount]();
+    // ^ initializes all to nullptr
+
+    for (int i = 0; i < oldBucketCount; i++) {
+        Student* currStudent = this->buckets[i];
+        while (currStudent != nullptr) {
+            Student* nextStudent = currStudent->nextStudent; // save before relinking
+
+            int newHashValue = this->hashFunction(currStudent->firstName, currStudent->lastName) % newBucketCount;
+
+            // insert at head of new bucket’s linked list
+            currStudent->nextStudent = newBuckets[newHashValue];
+            newBuckets[newHashValue] = currStudent;
+
+            currStudent = nextStudent;
+        }
+    }
+
+    delete[] this->buckets;  // free old bucket array only
+    this->buckets = newBuckets;
+    this->amntOfBuckets = newBucketCount;
+
+    return true;
+}
+
 
 bool hashmap::removeStudent(string firstName, string lastName) {
     int hashValue = this->hashFunction(firstName, lastName);

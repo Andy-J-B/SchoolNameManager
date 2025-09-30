@@ -14,10 +14,13 @@ int main () {
 
     std::vector<std::string> firstNames = {"Andy", "John", "Jane", "Alice", "Bob", "Charlie"};
     std::vector<std::string> lastNames  = {"Bae", "Doe", "Smith", "Johnson", "Brown", "Davis"};
+    
 
     // Insert all combinations
-    for (size_t i = 0; i < firstNames.size(); i++) {
-        StudentDatabase->insertStudent(firstNames[i], lastNames[i]);
+    for (const auto& first : firstNames) {
+        for (const auto& last : lastNames) {
+            StudentDatabase->insertStudent(first, last);
+        }
     }
 
     StudentDatabase->printBuckets();

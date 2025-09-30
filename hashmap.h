@@ -7,10 +7,12 @@ class hashmap {
     private:
         // hashmap is a pointer to an array of pointers (buckets) to linked lists of structs
         static int length;
-        int amntOfBuckets = 5;
+        int amntOfBuckets = 10;
         Student** buckets;
         int hashFunction(string firstName, string lastName);
         Student* getStudent(string firstName, string lastName);
+        bool extendBuckets();
+        void resetBuckets();
 
     public:
         hashmap();
